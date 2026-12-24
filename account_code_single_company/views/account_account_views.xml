@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_account_form_single_company_code" model="ir.ui.view">
+        <field name="name">account.account.form.single.company.code</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//h1//field[@name='code']" position="before">
+                <field name="single_company_code_other_root" invisible="1" />
+            </xpath>
+            <xpath expr="//h1//field[@name='code']" position="attributes">
+                <attribute
+                    name="readonly"
+                    add="id and single_company_code_other_root"
+                    separator=" or "
+                />
+            </xpath>
+        </field>
+    </record>
+    <record id="view_account_list_single_company_code" model="ir.ui.view">
+        <field name="name">account.account.list.single.company.code</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_list" />
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='code']" position="before">
+                <field name="single_company_code_other_root" column_invisible="1" />
+            </xpath>
+            <xpath expr="//list/field[@name='code']" position="attributes">
+                <attribute
+                    name="readonly"
+                    add="id and single_company_code_other_root"
+                    separator=" or "
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

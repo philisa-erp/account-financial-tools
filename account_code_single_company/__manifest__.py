@@ -4,14 +4,12 @@
 
 {
     "name": "Account Code Single Company",
-    "summary": (
-        "Improve account display/search name for account linked to a single company"
-    ),
-    "version": "19.0.1.0.0",
+    "summary": "Show and find the code of accounts linked to a single company",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "Odoo Community Association (OCA)",
     "maintainers": ["petrus-v"],
     "website": "https://github.com/OCA/account-financial-tools",
     "depends": ["account"],
-    "data": [],
+    "data": ["views/account_account_views.xml"],
 }
